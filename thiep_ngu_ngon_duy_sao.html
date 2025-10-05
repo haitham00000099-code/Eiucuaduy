@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp Chúc Ngủ Ngon 💜</title>
+<style>
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: radial-gradient(circle at top left, #f5c7f7, #c383f8, #a65fcf);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+  position:relative;
+}
+/* twinkling stars */
+.stars {
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;left:0;
+  overflow:hidden;
+  background:transparent;
+  z-index:0;
+}
+.stars span {
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+.card {
+  position:relative;
+  width:90%;
+  max-width:400px;
+  background:rgba(255,255,255,0.1);
+  border:2px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(255,255,255,0.3);
+  z-index:1;
+  animation: fadeIn 1.8s ease forwards;
+}
+h1 {font-size:1.4em;margin-bottom:0.5em;animation: fadeIn 2s ease 0.3s both;}
+p {white-space:pre-line;line-height:1.5;animation: fadeIn 2.2s ease 0.6s both;}
+button {
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:rgba(255,255,255,0.25);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  backdrop-filter:blur(5px);
+  animation: fadeIn 2.4s ease 1s both;
+}
+button:hover {background:rgba(255,255,255,0.4);}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+  <div class="card">
+    <h1>Duy gửi tới eiu xinh đẹp tuyệt vời 💌</h1>
+    <p>Chúc em ngủ ngon
+Xinh gái hay cừi
+Khum hờn khum dỗi
+Trắng trẻo đẹp gái
+Iu emmm 💗</p>
+    <button id="playBtn">Nghe nhạc ru ngủ 🎵</button>
+  </div>
+
+  <audio id="music" loop>
+    <source src="data:audio/mpeg;base64,AAA" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // tạo các sao ngẫu nhiên
+    const starsContainer = document.getElementById('stars');
+    for(let i=0;i<40;i++){{
+      const s=document.createElement('span');
+      const size=Math.random()*3+1;
+      s.style.width=size+'px';
+      s.style.height=size+'px';
+      s.style.top=Math.random()*100+'%';
+      s.style.left=Math.random()*100+'%';
+      s.style.animationDuration=(Math.random()*3+2)+'s';
+      s.style.animationDelay=(Math.random()*3)+'s';
+      starsContainer.appendChild(s);
+    }}
+
+    const audio = document.getElementById('music');
+    const btn = document.getElementById('playBtn');
+    let playing = false;
+    btn.onclick = ()=>{
+      if(!playing){ audio.play(); btn.textContent='Tạm dừng 🎶'; }
+      else { audio.pause(); btn.textContent='Nghe nhạc ru ngủ 🎵'; }
+      playing = !playing;
+    };
+  </script>
+</body>
+</html>
